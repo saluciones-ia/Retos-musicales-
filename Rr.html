@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rola o Reto · Historia de Instagram</title>
+  <style>
+    /* =====================================================================
+       PALETA ROSA PALO (#F4C2C2 / #E8A5A5), BLUSH (#FDF2F4) Y CARBÓN (#16161A)
+       Sin dependencias externas · Interfaz limpia, clara y lista para publicar
+       ===================================================================== */
+    :root {
+      --rose-palo: #F4C2C2;
+      --rose-accent: #E8A5A5;
+      --rose-deep: #C47A80;
+      --blush-bg: #FDF2F4;
+      --blush-soft: #FBE6EA;
+      --charcoal: #16161A;
+      --charcoal-soft: #23232A;
+      --ink: #16161A;
+      --ink-muted: #5A5357;
+      --white: #FFFFFF;
+      --ok-bg: #E7F7ED;
+      --ok-ink: #145F32;
+      --warn-bg: #FFF1F3;
+      --warn-ink: #9A2438;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow-card: 0 10px 28px rgba(22, 22, 26, 0.06);
+      --shadow-hero: 0 14px 34px rgba(22, 22, 26, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 10% 4%, rgba(244, 194, 194, 0.48), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(232, 165, 165, 0.36), transparent 38%),
+        var(--blush-bg);
+      color: var(--ink);
+      line-height: 1.48;
+      min-height: 100vh;
+      padding: 16px 14px 72px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    /* Encabezado compacto */
+    .topbar {
+      background: var(--charcoal);
+      color: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow-hero);
+      border: 1.5px solid rgba(244, 194, 194, 0.34);
+      margin-bottom: 14px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-palo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--rose-palo);
+      color: var(--charcoal);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .extras-trigger {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--rose-palo);
+      border: 1px solid rgba(244, 194, 194, 0.35);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      min-height: 36px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .extras-trigger:hover {
+      background: rgba(244, 194, 194, 0.18);
+    }
+
+    .topbar h1 {
+      margin-top: 10px;
+      font-size: clamp(1.95rem, 6vw, 2.55rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .topbar h1 span {
+      color: var(--rose-palo);
+    }
+
+    .topbar p {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Tarjetas principales */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 18px 16px;
+      border: 1.5px solid var(--rose-palo);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .step-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--charcoal);
+      background: var(--blush-soft);
+      border: 1px solid var(--rose-accent);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Panel oscuro del reto */
+    .challenge-panel {
+      background: var(--charcoal);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1.5px solid rgba(244, 194, 194, 0.36);
+      margin-bottom: 12px;
+    }
+
+    .challenge-mood {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--rose-palo);
+      margin-bottom: 6px;
+    }
+
+    .challenge-copy {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--white);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0.35; transform: translateY(4px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .pop-in {
+      animation: popIn 0.22s ease-out;
+    }
+
+    /* Botones táctiles */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-random {
+      flex: 1.4;
+      min-width: 180px;
+      background: var(--charcoal);
+      color: var(--rose-palo);
+      border: 1.5px solid var(--charcoal);
+    }
+
+    .btn-random:hover {
+      background: var(--charcoal-soft);
+    }
+
+    .btn-soft {
+      background: var(--blush-bg);
+      color: var(--ink);
+      border: 1.5px solid var(--rose-palo);
+    }
+
+    .btn-soft:hover {
+      background: var(--blush-soft);
+    }
+
+    .btn-ig {
+      width: 100%;
+      padding: 15px 18px;
+      min-height: 50px;
+      font-size: 0.98rem;
+      background: linear-gradient(135deg, var(--charcoal) 0%, #2d1e23 100%);
+      color: var(--rose-palo);
+      border: 2px solid var(--rose-accent);
+      box-shadow: 0 8px 20px rgba(22, 22, 26, 0.16);
+    }
+
+    .btn-ig:hover {
+      background: linear-gradient(135deg, #1f1f26 0%, #3d272e 100%);
+    }
+
+    .btn-ig.locked {
+      opacity: 0.72;
+    }
+
+    /* Reto propio */
+    .custom-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--blush-soft);
+    }
+
+    .field-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .input-clean {
+      flex: 1;
+      min-width: 180px;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: var(--blush-bg);
+      border: 1.5px solid var(--rose-palo);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+    }
+
+    .field-row .input-clean {
+      width: auto;
+    }
+
+    .input-clean:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--charcoal);
+    }
+
+    /* Prueba con foto */
+    .hint-text {
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .photo-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid rgba(154, 36, 56, 0.22);
+    }
+
+    .photo-status.verified {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: rgba(20, 95, 50, 0.25);
+    }
+
+    .preview-box {
+      margin-top: 12px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid var(--charcoal);
+      background: var(--charcoal);
+      display: none;
+    }
+
+    .preview-box.visible {
+      display: block;
+    }
+
+    .preview-box img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-bar {
+      padding: 10px 12px;
+      background: var(--charcoal);
+      color: var(--rose-palo);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preview-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .verify-chip-btn {
+      appearance: none;
+      background: var(--rose-palo);
+      color: var(--charcoal);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      min-height: 34px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .verify-chip-btn.done {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .link-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .validation-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--warn-bg);
+      border: 1px solid rgba(154, 36, 56, 0.25);
+      color: var(--warn-ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .validation-note.ok {
+      background: var(--ok-bg);
+      border-color: rgba(20, 95, 50, 0.25);
+      color: var(--ok-ink);
+    }
+
+    /* Pasos en Instagram */
+    .ig-steps {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .ig-steps li {
+      background: var(--blush-bg);
+      border: 1px solid var(--rose-palo);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .ig-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      background: var(--charcoal);
+      color: var(--rose-palo);
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    /* Apartado destacado: Reta a tus amigos */
+    .challenge-friends-box {
+      background: var(--charcoal);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      border: 1.5px solid var(--rose-accent);
+      margin-bottom: 14px;
+    }
+
+    .challenge-friends-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .challenge-friends-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--rose-palo);
+    }
+
+    .challenge-friends-sub {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 10px;
+    }
+
+    .link-copy-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .link-input-readonly {
+      flex: 1;
+      min-width: 190px;
+      background: var(--charcoal-soft);
+      color: var(--white);
+      border: 1px solid rgba(244, 194, 194, 0.4);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+    }
+
+    .btn-palo {
+      background: var(--rose-palo);
+      color: var(--charcoal);
+      border: 1.5px solid var(--rose-palo);
+    }
+
+    .btn-palo:hover {
+      background: var(--rose-accent);
+    }
+
+    .btn-dark-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border: 1px solid rgba(244, 194, 194, 0.4);
+    }
+
+    .btn-dark-outline:hover {
+      background: rgba(244, 194, 194, 0.16);
+    }
+
+    /* Vista previa 9:16 + acciones */
+    .share-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 580px) {
+      .share-layout {
+        grid-template-columns: 215px 1fr;
+      }
+    }
+
+    .story-frame {
+      background: var(--charcoal);
+      padding: 8px;
+      border-radius: 20px;
+      border: 2px solid var(--rose-accent);
+      box-shadow: var(--shadow-card);
+    }
+
+    #storyCanvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .share-side {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .caption-preview {
+      width: 100%;
+      min-height: 98px;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--ink);
+      background: var(--blush-bg);
+      border: 1.5px solid var(--rose-palo);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    /* Modal discreto de Extras / Patrocinios */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 26, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: var(--radius-xl);
+      border: 2px solid var(--rose-palo);
+      box-shadow: var(--shadow-hero);
+      max-width: 460px;
+      width: 100%;
+      padding: 20px 18px;
+    }
+
+    .modal-card h2 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 16px;
+      font-size: 0.84rem;
+    }
+
+    .modal-list li {
+      background: var(--blush-bg);
+      border: 1px solid var(--rose-palo);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--charcoal);
+      color: var(--rose-palo);
+      border: 1.5px solid var(--rose-accent);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1100;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Encabezado compacto -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <span class="badge-palo">🎵 Reto musical + foto para IG</span>
+        <button id="openExtrasBtn" type="button" class="extras-trigger">
+          ✨ Extras / Patrocinios
+        </button>
+      </div>
+      <h1>Rola o <span>Reto</span></h1>
+      <p>
+        Saca un reto musical random, sube tu foto de prueba y haz el resto directo en tu Historia de Instagram (canción y @ de tus 2 amigos).
+      </p>
+    </header>
+
+    <!-- 1. Reto musical random (210+ retos) + opción rápida de reto propio -->
+    <section class="card" aria-label="Reto musical">
+      <div class="card-top">
+        <span class="step-label">Paso 1 · Reto musical</span>
+      </div>
+
+      <div class="challenge-panel">
+        <div id="challengeMood" class="challenge-mood">🎬 Drama de novela</div>
+        <p id="challengeText" class="challenge-copy">
+          Pon “BbY WOW” (KAROL G, Judeline &amp; rusowsky) y actúa como protagonista de telenovela descubriendo que se acabó el pan dulce.
+        </p>
+      </div>
+
+      <div class="btn-group">
+        <button id="randomBtn" type="button" class="btn btn-random">
+          <span>🎲</span>
+          <span>Tirar reto random</span>
+        </button>
+        <button id="toggleCustomBtn" type="button" class="btn btn-soft">
+          <span>✏️</span>
+          <span>Escribir mi propio reto</span>
+        </button>
+        <button id="clearAllBtn" type="button" class="btn btn-soft">
+          <span>↺</span>
+          <span>Nuevo reto / Limpiar</span>
+        </button>
+      </div>
+
+      <div id="customBox" class="custom-box" style="display: none;">
+        <div class="field-row">
+          <input
+            id="customChallengeInput"
+            type="text"
+            maxlength="115"
+            placeholder="Escribe tu reto musical corto..."
+            class="input-clean"
+          />
+          <button id="saveCustomBtn" type="button" class="btn btn-random" style="flex: 0 0 auto; min-width: auto;">
+            Usar reto
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Prueba con foto obligatoria y comprobación -->
+    <section class="card" aria-labelledby="photoTitle">
+      <div class="card-top">
+        <span id="photoTitle" class="step-label">Paso 2 · Prueba con foto</span>
+        <span id="photoBadge" class="photo-status">📷 Foto requerida</span>
+      </div>
+
+      <p class="hint-text">
+        Sin “ya cumplí” de palabra: toma o sube tu foto de prueba y comprúebala aquí para desbloquear tu pase a Instagram.
+      </p>
+
+      <div class="btn-group">
+        <label for="cameraInput" class="btn btn-random" style="flex: 1; min-width: 150px;">
+          <span>📷</span>
+          <span>Tomar foto</span>
+        </label>
+        <input id="cameraInput" type="file" accept="image/*" capture="environment" style="display: none;" />
+
+        <label for="galleryInput" class="btn btn-soft" style="flex: 1; min-width: 150px;">
+          <span>🖼️</span>
+          <span>Subir imagen</span>
+        </label>
+        <input id="galleryInput" type="file" accept="image/*" style="display: none;" />
+      </div>
+
+      <div id="previewBox" class="preview-box">
+        <img id="previewImg" alt="Vista previa de tu foto de prueba" />
+        <div class="preview-bar">
+          <span id="previewCaption">Foto cargada</span>
+          <div class="preview-actions">
+            <button id="verifyPhotoBtn" type="button" class="verify-chip-btn">
+              Comprobar foto
+            </button>
+            <button id="removePhotoBtn" type="button" class="link-btn">Quitar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="validationNote" class="validation-note">
+        Sube o toma una foto y toca “Comprobar foto” para habilitar Listo para Instagram.
+      </div>
+    </section>
+
+    <!-- 3. Listo para Instagram + Reta a tus amigos -->
+    <section class="card" aria-labelledby="igTitle">
+      <div class="card-top">
+        <span id="igTitle" class="step-label">Paso 3 · Listo para Instagram</span>
+      </div>
+
+      <button id="readyForIgBtn" type="button" class="btn btn-ig locked">
+        <span>📲</span>
+        <span>Listo para Instagram</span>
+      </button>
+
+      <ol class="ig-steps">
+        <li>
+          <span class="ig-num">1</span>
+          <span><strong>Sube tu tarjeta PNG</strong> a tu Historia de Instagram (ya lleva el reto y tu foto).</span>
+        </li>
+        <li>
+          <span class="ig-num">2</span>
+          <span><strong>Pon la canción ahí mismo en Instagram</strong> con el sticker de Música.</span>
+        </li>
+        <li>
+          <span class="ig-num">3</span>
+          <span><strong>Etiqueta a 2 amigos en la Historia</strong> y pega el link de “Reta a tus amigos” para que entren.</span>
+        </li>
+      </ol>
+
+      <!-- Apartado destacado: Reta a tus amigos -->
+      <div class="challenge-friends-box" aria-labelledby="friendsBoxTitle">
+        <div class="challenge-friends-header">
+          <h2 id="friendsBoxTitle" class="challenge-friends-title">🔥 Reta a tus amigos</h2>
+          <span class="badge-palo" style="padding: 3px 9px; font-size: 0.66rem;">Pase viral</span>
+        </div>
+        <p class="challenge-friends-sub">
+          Agarra el link o el texto listo para pegar en tu Historia junto con el @ de tus 2 amigos:
+        </p>
+
+        <div class="link-copy-row">
+          <input
+            id="appShareUrlInput"
+            type="text"
+            readonly
+            aria-label="Enlace de Rola o Reto"
+            class="link-input-readonly"
+          />
+          <button id="copyLinkBtn" type="button" class="btn btn-palo" style="min-height: 40px; padding: 8px 13px; font-size: 0.8rem;">
+            <span>🔗</span>
+            <span>Copiar link</span>
+          </button>
+        </div>
+
+        <div class="btn-group">
+          <button id="copyFriendInviteBtn" type="button" class="btn btn-palo" style="flex: 1; min-width: 170px;">
+            <span>📋</span>
+            <span>Copiar texto para retar</span>
+          </button>
+          <button id="shareFriendInviteBtn" type="button" class="btn btn-dark-outline" style="flex: 1; min-width: 170px;">
+            <span>🚀</span>
+            <span>Compartir reto</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjeta vertical 9:16 + acciones -->
+      <div class="share-layout">
+        <div class="story-frame">
+          <canvas id="storyCanvas" width="1080" height="1920" aria-label="Tarjeta vertical 9:16 para Historia de Instagram"></canvas>
+        </div>
+
+        <div class="share-side">
+          <label for="guideText" class="hint-text" style="margin-bottom: 0; font-weight: 700; color: var(--ink);">
+            Texto para pegar en tu Historia:
+          </label>
+          <textarea id="guideText" class="caption-preview" readonly></textarea>
+
+          <button id="copyGuideBtn" type="button" class="btn btn-soft">
+            <span>📋</span>
+            <span>Copiar texto de Historia</span>
+          </button>
+
+          <button id="downloadOnlyBtn" type="button" class="btn btn-random">
+            <span>⬇️</span>
+            <span>Descargar tarjeta PNG</span>
+          </button>
+
+          <button id="openInstagramBtn" type="button" class="btn btn-soft">
+            <span>📸</span>
+            <span>Abrir Instagram</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal discreto de Extras / Patrocinios -->
+  <div id="extrasModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="extrasModalTitle">
+    <div class="modal-card">
+      <h2 id="extrasModalTitle">✨ Extras y Patrocinios</h2>
+      <p class="hint-text" style="margin-bottom: 0;">
+        Formas sencillas de monetizar sin saturar la pantalla principal:
+      </p>
+      <ul class="modal-list">
+        <li><strong>Marcos VIP de Historia:</strong> bordes especiales o packs temáticos para quienes suben retos diario.</li>
+        <li><strong>Retos patrocinados:</strong> artistas emergentes, bares, antros o marcas locales pueden impulsar un reto especial con su rola o lugar.</li>
+      </ul>
+      <button id="closeExtrasBtn" type="button" class="btn btn-random" style="width: 100%;">
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast de aviso -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * Rola o Reto · index.html
+     * Aplicación autocontenida de retos musicales recientes de 2026 con prueba de foto,
+     * tarjeta 9:16 descargable en PNG y apartado "Reta a tus amigos" para viralizar en Instagram.
+     */
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "rola_o_reto_final_2026_v1";
+
+      // Enlace configurable si quieres fijar un dominio propio al publicar; por defecto usa window.location.href
+      var CONFIGURED_APP_URL = "";
+
+      function getAppUrl() {
+        if (CONFIGURED_APP_URL && CONFIGURED_APP_URL.trim()) {
+          return CONFIGURED_APP_URL.trim();
+        }
+        try {
+          if (window.location && window.location.href && window.location.href.indexOf("http") === 0) {
+            return window.location.href.split("#")[0];
+          }
+        } catch (_err) {
+          // Fallback silencioso
+        }
+        return "https://rolaoreto.app";
+      }
+
+      // 18 canciones / lanzamientos recientes y virales de 2026
+      var SONGS_2026 = [
+        { song: "BbY WOW", artist: "KAROL G, Judeline & rusowsky" },
+        { song: "OLIVIA LA FLAKA", artist: "Natanael Cano, Tito Double P, Víctor Mendívil & Ovi" },
+        { song: "RIKI", artist: "Neton Vega" },
+        { song: "Doma", artist: "Jósean Log" },
+        { song: "Dai Dai", artist: "Shakira & Burna Boy" },
+        { song: "Desde Que Te Tengo", artist: "Carín León" },
+        { song: "Te Estoy Correteando", artist: "LATIN MAFIA & Fred again.." },
+        { song: "Table Dance", artist: "La Santa Grifa & Chino El Don" },
+        { song: "The Fate of Ophelia", artist: "Taylor Swift" },
+        { song: "Tears", artist: "Sabrina Carpenter" },
+        { song: "Golden", artist: "HUNTR/X" },
+        { song: "Man I Need", artist: "Olivia Dean" },
+        { song: "CHPERO", artist: "Peso Pluma & Tito Double P" },
+        { song: "Bésame", artist: "Alejandro Sanz & Shakira" },
+        { song: "No Cap", artist: "Ozuna & Anuel AA" },
+        { song: "Dandelion", artist: "Ariana Grande" },
+        { song: "Vampiro", artist: "Maluma & Feid" },
+        { song: "En La Oscuridad", artist: "Fuerza Regida" }
+      ];
+
+      // 12 dinámicas variadas con cierres graciosos distintos (18 x 12 = 216 retos)
+      var DYNAMICS = [
+        {
+          mood: "🎬 Drama de novela",
+          build: function (t) {
+            return "Pon “" + t.song + "” (" + t.artist + ") y actúa como protagonista de telenovela descubriendo que se acabó el pan dulce.";
+          }
+        },
+        {
+          mood: "🧊 Cara de piedra",
+          build: function (t) {
+            return "Con “" + t.song + "” a todo volumen, mantén expresión totalmente seria e inmutable como guardia real.";
+          }
+        },
+        {
+          mood: "📐 Ángulo raro",
+          build: function (t) {
+            return "Sube “" + t.song + "” y toma la foto desde el suelo hacia arriba o desde lo más alto de tu brazo.";
+          }
+        },
+        {
+          mood: "🐢 Cámara lenta",
+          build: function (t) {
+            return "Finge que “" + t.song + "” te pegó en cámara lenta mientras intentas alcanzar algo a un metro de distancia.";
+          }
+        },
+        {
+          mood: "🎤 Estrella de arena",
+          build: function (t) {
+            return "Usa una cuchara, botella o calcetín como micrófono con “" + t.song + "” y posa como si cerraras un festival.";
+          }
+        },
+        {
+          mood: "👀 Sospecha total",
+          build: function (t) {
+            return "Escucha “" + t.song + "” y haz cara de sospecha máxima mirando de reojo como si alguien hubiera escondido las llaves.";
+          }
+        },
+        {
+          mood: "🍳 Modo chef caótico",
+          build: function (t) {
+            return "Con “" + t.song + "” sonando, posa frente al refri o la estufa como chef de cinco estrellas preparando un cereal.";
+          }
+        },
+        {
+          mood: "💤 Lunes a las 6 AM",
+          build: function (t) {
+            return "Pon “" + t.song + "” y haz cara de sueño extremo mientras sostienes tu taza o cobija como trofeo de supervivencia.";
+          }
+        },
+        {
+          mood: "🕶️ VIP sin permiso",
+          build: function (t) {
+            return "Con “" + t.song + "”, ponte lentes oscuros adentro de tu casa y haz pose de guardaespaldas o celebridad incógnita.";
+          }
+        },
+        {
+          mood: "🐾 Entrevista a mascota/objeto",
+          build: function (t) {
+            return "Entrevista a tu mascota, tenis o almohada como si fueran los autores de “" + t.song + "”.";
+          }
+        },
+        {
+          mood: "⚡ Paso congelado",
+          build: function (t) {
+            return "Baila con toda la energía “" + t.song + "” y congela la toma justo en el paso más absurdo que se te ocurra.";
+          }
+        },
+        {
+          mood: "🏆 Entrega de premio",
+          build: function (t) {
+            return "Pon “" + t.song + "” y da un discurso de agradecimiento de 5 segundos sosteniendo un control remoto o un vaso como trofeo.";
+          }
+        }
+      ];
+
+      function buildChallengeBank() {
+        var bank = [];
+        for (var i = 0; i < SONGS_2026.length; i += 1) {
+          for (var j = 0; j < DYNAMICS.length; j += 1) {
+            bank.push({
+              mood: DYNAMICS[j].mood,
+              text: DYNAMICS[j].build(SONGS_2026[i])
+            });
+          }
+        }
+        return bank;
+      }
+
+      var CHALLENGES = buildChallengeBank();
+      var loadedPhotoImg = null;
+      var activeObjectUrl = "";
+
+      function getDefaultState() {
+        return {
+          challengeIndex: 0,
+          customText: "",
+          photoDataUrl: "",
+          photoVerified: false
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return getDefaultState();
+
+          var idx = 0;
+          if (typeof parsed.challengeIndex === "number" && isFinite(parsed.challengeIndex)) {
+            idx = Math.abs(Math.floor(parsed.challengeIndex)) % CHALLENGES.length;
+          }
+
+          var photoUrl = typeof parsed.photoDataUrl === "string" ? parsed.photoDataUrl : "";
+          var verified = Boolean(photoUrl && parsed.photoVerified);
+
+          if (photoUrl) {
+            prepareImageForCanvas(photoUrl);
+          }
+
+          return {
+            challengeIndex: idx,
+            customText: typeof parsed.customText === "string" ? parsed.customText.slice(0, 115) : "",
+            photoDataUrl: photoUrl,
+            photoVerified: verified
+          };
+        } catch (_err) {
+          return getDefaultState();
+        }
+      }
+
+      var state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            challengeIndex: state.challengeIndex,
+            customText: state.customText,
+            photoDataUrl: state.photoDataUrl,
+            photoVerified: state.photoVerified
+          }));
+        } catch (_err) {
+          // Si la imagen supera la cuota de localStorage, guardamos reto y estado sin romper
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              challengeIndex: state.challengeIndex,
+              customText: state.customText,
+              photoDataUrl: "",
+              photoVerified: false
+            }));
+            showToast("Foto lista en esta sesión.");
+          } catch (_inner) {
+            // Sin acción adicional
+          }
+        }
+      }
+
+      var toastTimer = null;
+      function showToast(message) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 3000);
+      }
+
+      function getActiveChallenge() {
+        if (state.customText && state.customText.trim()) {
+          return {
+            mood: "✏️ Tu reto propio",
+            text: state.customText.trim()
+          };
+        }
+        var current = CHALLENGES[state.challengeIndex] || CHALLENGES[0];
+        return {
+          mood: current.mood,
+          text: current.text
+        };
+      }
+
+      function prepareImageForCanvas(src) {
+        if (!src) {
+          loadedPhotoImg = null;
+          return;
+        }
+        var img = new Image();
+        img.onload = function () {
+          loadedPhotoImg = img;
+          drawStoryCard();
+        };
+        img.onerror = function () {
+          loadedPhotoImg = null;
+          drawStoryCard();
+        };
+        img.src = src;
+      }
+
+      function revokeTempObjectUrl() {
+        if (activeObjectUrl && typeof URL !== "undefined" && typeof URL.revokeObjectURL === "function") {
+          try {
+            URL.revokeObjectURL(activeObjectUrl);
+          } catch (_err) {
+            // Ignora
+          }
+          activeObjectUrl = "";
+        }
+      }
+
+      /**
+       * Maneja la foto tomada o subida: genera vista previa rápida con ObjectURL/FileReader
+       * y deja lista la comprobación antes de pasar a Instagram.
+       */
+      function handlePhotoFile(file) {
+        if (!file) return;
+        if (!file.type || file.type.indexOf("image/") !== 0) {
+          showToast("Selecciona o toma una imagen válida.");
+          return;
+        }
+
+        revokeTempObjectUrl();
+
+        if (typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+          try {
+            activeObjectUrl = URL.createObjectURL(file);
+            var prevImg = document.getElementById("previewImg");
+            if (prevImg) prevImg.src = activeObjectUrl;
+            prepareImageForCanvas(activeObjectUrl);
+          } catch (_urlErr) {
+            // Respaldo con FileReader abajo
+          }
+        }
+
+        if (typeof FileReader !== "undefined") {
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var dataUrl = ev && ev.target && typeof ev.target.result === "string" ? ev.target.result : "";
+            if (!dataUrl) return;
+            state.photoDataUrl = dataUrl;
+            state.photoVerified = false;
+            prepareImageForCanvas(dataUrl);
+            saveState();
+            renderUI(false);
+            showToast("Foto cargada · Toca “Comprobar foto”.");
+          };
+          reader.onerror = function () {
+            showToast("No se pudo leer la imagen.");
+          };
+          reader.readAsDataURL(file);
+        } else {
+          state.photoVerified = false;
+          renderUI(false);
+          showToast("Foto cargada · Toca “Comprobar foto”.");
+        }
+      }
+
+      function handleVerifyPhoto() {
+        var hasPhoto = Boolean(state.photoDataUrl || activeObjectUrl);
+        if (!hasPhoto) {
+          showToast("Primero toma o sube una foto.");
+          return;
+        }
+        state.photoVerified = true;
+        saveState();
+        renderUI(false);
+        showToast("✓ Foto comprobada · Ya puedes ir a Instagram.");
+      }
+
+      function handleRandomChallenge() {
+        state.customText = "";
+        if (CHALLENGES.length > 1) {
+          var nextIdx = Math.floor(Math.random() * CHALLENGES.length);
+          if (nextIdx === state.challengeIndex) {
+            nextIdx = (nextIdx + 1) % CHALLENGES.length;
+          }
+          state.challengeIndex = nextIdx;
+        }
+        saveState();
+        renderUI(true);
+        showToast("Nuevo reto musical random.");
+      }
+
+      function handleClearAll() {
+        revokeTempObjectUrl();
+        loadedPhotoImg = null;
+        state = getDefaultState();
+        var cam = document.getElementById("cameraInput");
+        var gal = document.getElementById("galleryInput");
+        var customInp = document.getElementById("customChallengeInput");
+        if (cam) cam.value = "";
+        if (gal) gal.value = "";
+        if (customInp) customInp.value = "";
+        saveState();
+        renderUI(true);
+        showToast("Todo limpio para empezar de nuevo.");
+      }
+
+      function buildStoryText() {
+        var ch = getActiveChallenge();
+        var url = getAppUrl();
+        return [
+          "🎵 Rola o Reto: " + ch.text,
+          "🎧 Pon la canción en tu Historia de IG y etiqueta a 2 amigos para retarlos: " + url + " #RolaOReto"
+        ].join("\n");
+      }
+
+      function buildFriendInviteText() {
+        var ch = getActiveChallenge();
+        var url = getAppUrl();
+        return [
+          "🔥 Te reto en Rola o Reto: " + ch.text,
+          "Sube tu foto, pon la rola en tu Historia y reta a 2 amigos aquí 👉 " + url
+        ].join("\n");
+      }
+
+      function copyToClipboard(text, successMsg) {
+        if (!text) return;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            function () {
+              showToast(successMsg || "Copiado.");
+            },
+            function () {
+              fallbackExecCopy(text, successMsg);
+            }
+          );
+          return;
+        }
+        fallbackExecCopy(text, successMsg);
+      }
+
+      function fallbackExecCopy(text, successMsg) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(ok ? (successMsg || "Copiado.") : "Copia manualmente desde el recuadro.");
+        } catch (_err) {
+          showToast("Copia manualmente desde el recuadro.");
+        }
+      }
+
+      function roundedBox(ctx, x, y, w, h, r) {
+        var radius = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      function wrapLines(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        var words = String(text || "").split(/\s+/).filter(Boolean);
+        var line = "";
+        var currY = y;
+        var count = 0;
+
+        for (var i = 0; i < words.length; i += 1) {
+          var test = line ? (line + " " + words[i]) : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line, x, currY);
+            count += 1;
+            if (maxLines && count >= maxLines) return currY;
+            line = words[i];
+            currY += lineHeight;
+          } else {
+            line = test;
+          }
+        }
+        if (line && (!maxLines || count < maxLines)) {
+          ctx.fillText(line, x, currY);
+        }
+        return currY;
+      }
+
+      /**
+       * Dibuja la tarjeta vertical 9:16 (1080x1920) con foto centrada en cover/crop
+       * sin deformar, texto del reto y guía visual para rola + 2 amigos en IG.
+       */
+      function drawStoryCard() {
+        var canvas = document.getElementById("storyCanvas");
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext("2d");
+        var W = canvas.width;
+        var H = canvas.height;
+        var ch = getActiveChallenge();
+
+        var bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#16161A");
+        bg.addColorStop(0.58, "#221D22");
+        bg.addColorStop(1, "#362228");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = "#F4C2C2";
+        ctx.lineWidth = 10;
+        roundedBox(ctx, 42, 42, W - 84, H - 84, 54);
+        ctx.stroke();
+
+        ctx.fillStyle = "#F4C2C2";
+        ctx.font = "800 34px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("🎵 ROLA O RETO", 92, 134);
+
+        ctx.fillStyle = "rgba(244, 194, 194, 0.78)";
+        ctx.font = "700 26px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("HISTORIA 9:16", W - 92, 134);
+        ctx.textAlign = "left";
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "800 48px -apple-system, BlinkMacSystemFont, sans-serif";
+        var endY = wrapLines(ctx, ch.text, 92, 218, W - 184, 62, 4);
+
+        var photoX = 92;
+        var photoY = Math.max(endY + 36, 468);
+        var photoW = W - 184;
+        var photoH = 660;
+
+        ctx.fillStyle = "#23232A";
+        roundedBox(ctx, photoX, photoY, photoW, photoH, 34);
+        ctx.fill();
+
+        if (loadedPhotoImg && (state.photoDataUrl || activeObjectUrl)) {
+          ctx.save();
+          roundedBox(ctx, photoX, photoY, photoW, photoH, 34);
+          ctx.clip();
+
+          var iw = loadedPhotoImg.naturalWidth || loadedPhotoImg.width || 1;
+          var ih = loadedPhotoImg.naturalHeight || loadedPhotoImg.height || 1;
+          var ir = iw / ih;
+          var br = photoW / photoH;
+          var dw = photoW;
+          var dh = photoH;
+          var dx = photoX;
+          var dy = photoY;
+
+          if (ir > br) {
+            dh = photoH;
+            dw = dh * ir;
+            dx = photoX - (dw - photoW) / 2;
+          } else {
+            dw = photoW;
+            dh = dw / ir;
+            dy = photoY - (dh - photoH) / 2;
+          }
+          ctx.drawImage(loadedPhotoImg, dx, dy, dw, dh);
+          ctx.restore();
+        } else {
+          ctx.strokeStyle = "#E8A5A5";
+          ctx.lineWidth = 4;
+          roundedBox(ctx, photoX + 2, photoY + 2, photoW - 4, photoH - 4, 32);
+          ctx.stroke();
+
+          ctx.fillStyle = "#F4C2C2";
+          ctx.font = "800 38px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("📷 TU FOTO DE PRUEBA", W / 2, photoY + photoH / 2 - 14);
+          ctx.fillStyle = "rgba(255,255,255,0.75)";
+          ctx.font = "600 28px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillText("Sube y comprueba tu foto en el Paso 2", W / 2, photoY + photoH / 2 + 34);
+          ctx.textAlign = "left";
+        }
+
+        var pillsY = photoY + photoH + 44;
+        var halfW = (photoW - 22) / 2;
+
+        ctx.fillStyle = "#F4C2C2";
+        roundedBox(ctx, photoX, pillsY, halfW, 110, 24);
+        ctx.fill();
+
+        ctx.fillStyle = "#16161A";
+        ctx.font = "900 28px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText("🎧 ROLA EN IG", photoX + 24, pillsY + 46);
+        ctx.font = "700 24px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText("Pega la canción aquí", photoX + 24, pillsY + 82);
+
+        var rightX = photoX + halfW + 22;
+        ctx.fillStyle = "#E8A5A5";
+        roundedBox(ctx, rightX, pillsY, halfW, 110, 24);
+        ctx.fill();
+
+        ctx.fillStyle = "#16161A";
+        ctx.font = "900 28px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText("🔥 RETA A 2 COMPAS", rightX + 24, pillsY + 46);
+        ctx.font = "700 24px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText("Etiqueta sus @ en IG", rightX + 24, pillsY + 82);
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+        ctx.font = "600 28px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText("Sube tu historia, pon la rola y reta a 2 amigos #RolaOReto", 92, H - 96);
+      }
+
+      function getCanvasPngBlob() {
+        return new Promise(function (resolve) {
+          var canvas = document.getElementById("storyCanvas");
+          if (!canvas || typeof canvas.toBlob !== "function") {
+            resolve(null);
+            return;
+          }
+          try {
+            canvas.toBlob(function (blob) {
+              resolve(blob || null);
+            }, "image/png");
+          } catch (_err) {
+            resolve(null);
+          }
+        });
+      }
+
+      /**
+       * Convierte la foto tomada/subida en un File listo para compartir si existe,
+       * o usa la tarjeta 9:16 renderizada en el canvas como respaldo visual.
+       */
+      function dataUrlToBlob(dataUrl) {
+        try {
+          var parts = dataUrl.split(",");
+          if (parts.length < 2) return null;
+          var mimeMatch = parts[0].match(/data:([^;]+);base64/);
+          var mime = mimeMatch && mimeMatch[1] ? mimeMatch[1] : "image/jpeg";
+          var binary = atob(parts[1]);
+          var len = binary.length;
+          var bytes = new Uint8Array(len);
+          for (var i = 0; i < len; i += 1) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          return new Blob([bytes], { type: mime });
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      async function getPhotoOrCardFile() {
+        if (typeof File === "undefined") return null;
+
+        // Prioriza la foto tomada/subida por el usuario si está disponible
+        if (activeObjectUrl && typeof fetch === "function") {
+          try {
+            var res = await fetch(activeObjectUrl);
+            if (res && res.ok) {
+              var fetchedBlob = await res.blob();
+              var ext = fetchedBlob.type && fetchedBlob.type.indexOf("png") !== -1 ? "png" : "jpg";
+              return new File([fetchedBlob], "rola-o-reto-foto." + ext, {
+                type: fetchedBlob.type || "image/jpeg"
+              });
+            }
+          } catch (_fetchErr) {
+            // Continúa con dataUrl o canvas
+          }
+        }
+
+        if (state.photoDataUrl) {
+          var photoBlob = dataUrlToBlob(state.photoDataUrl);
+          if (photoBlob) {
+            var photoExt = photoBlob.type && photoBlob.type.indexOf("png") !== -1 ? "png" : "jpg";
+            return new File([photoBlob], "rola-o-reto-foto." + photoExt, {
+              type: photoBlob.type || "image/jpeg"
+            });
+          }
+        }
+
+        drawStoryCard();
+        var cardBlob = await getCanvasPngBlob();
+        if (cardBlob) {
+          return new File([cardBlob], "rola-o-reto-historia.png", { type: "image/png" });
+        }
+        return null;
+      }
+
+      function downloadPngCard() {
+        drawStoryCard();
+        var canvas = document.getElementById("storyCanvas");
+        if (!canvas || typeof canvas.toDataURL !== "function") {
+          showToast("No se pudo generar la imagen.");
+          return;
+        }
+        try {
+          var link = document.createElement("a");
+          link.href = canvas.toDataURL("image/png");
+          link.download = "rola-o-reto-historia.png";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast("Tarjeta PNG 9:16 descargada para tu Historia.");
+        } catch (_err) {
+          showToast("No se pudo descargar el PNG.");
+        }
+      }
+
+      /**
+       * Envía la foto/tarjeta directamente al menú nativo para elegir Instagram en móvil,
+       * o descarga la imagen 9:16 y abre Instagram con guía clara si el navegador/equipo no admite archivos.
+       */
+      async function sendPhotoToInstagramFlow(triggerOpenFallback) {
+        var hasPhoto = Boolean(state.photoDataUrl || activeObjectUrl);
+        if (!hasPhoto) {
+          showToast("Primero sube o toma tu foto de prueba en el Paso 2.");
+          return;
+        }
+        if (!state.photoVerified) {
+          showToast("Toca “Comprobar foto” en el Paso 2 antes de pasar a Instagram.");
+          return;
+        }
+
+        var storyText = buildStoryText();
+        copyToClipboard(storyText, "Texto copiado · Enviando tu foto...");
+        var imageFile = await getPhotoOrCardFile();
+
+        if (
+          imageFile &&
+          navigator.share &&
+          typeof navigator.canShare === "function"
+        ) {
+          try {
+            if (navigator.canShare({ files: [imageFile] })) {
+              await navigator.share({
+                files: [imageFile],
+                text: storyText,
+                title: "Rola o Reto"
+              });
+              showToast("¡Foto enviada! Elige Instagram, pon la rola y etiqueta a 2 amigos.");
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              showToast("Compartir cancelado. Tu foto/tarjeta y texto siguen listos.");
+              return;
+            }
+          }
+        }
+
+        // Respaldo para escritorio o navegadores sin envío directo de archivos:
+        // descarga la tarjeta 9:16 y explica claramente el paso en Instagram.
+        downloadPngCard();
+        showToast("En este equipo/navegador se descargó tu imagen 9:16; ábrela en Instagram, pon la rola y etiqueta a 2 amigos.");
+
+        if (triggerOpenFallback) {
+          try {
+            window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+          } catch (_winErr) {
+            // Ignora si el bloqueador impide abrir pestaña
+          }
+        }
+      }
+
+      async function handleReadyForIg() {
+        await sendPhotoToInstagramFlow(false);
+      }
+
+      async function handleOpenInstagram() {
+        await sendPhotoToInstagramFlow(true);
+      }
+        try {
+          var link = document.createElement("a");
+          link.href = canvas.toDataURL("image/png");
+          link.download = "rola-o-reto-historia.png";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast("Tarjeta PNG 9:16 descargada para tu Historia.");
+        } catch (_err) {
+          showToast("No se pudo descargar el PNG.");
+        }
+      }
+
+      async function handleReadyForIg() {
+        var hasPhoto = Boolean(state.photoDataUrl || activeObjectUrl);
+        if (!hasPhoto) {
+          showToast("Primero sube o toma tu foto de prueba en el Paso 2.");
+          return;
+        }
+        if (!state.photoVerified) {
+          showToast("Toca “Comprobar foto” en el Paso 2 antes de ir a Instagram.");
+          return;
+        }
+
+        copyToClipboard(buildStoryText(), "Texto copiado · Preparando tarjeta 9:16...");
+        drawStoryCard();
+        var blob = await getCanvasPngBlob();
+
+        if (blob && typeof File !== "undefined" && navigator.share && typeof navigator.canShare === "function") {
+          try {
+            var file = new File([blob], "rola-o-reto-historia.png", { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                text: buildStoryText(),
+                title: "Rola o Reto"
+              });
+              showToast("¡Listo! Compartido para tu Historia.");
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              showToast("Texto copiado. Descarga o sube tu tarjeta PNG a Instagram.");
+              return;
+            }
+          }
+        }
+
+        downloadPngCard();
+      }
+
+      async function handleShareFriendInvite() {
+        var inviteText = buildFriendInviteText();
+        var url = getAppUrl();
+        copyToClipboard(inviteText, "Texto para retar amigos copiado.");
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "Rola o Reto",
+              text: inviteText,
+              url: url
+            });
+          } catch (_err) {
+            // Si el usuario cancela el share sheet, el texto ya quedó copiado
+          }
+        }
+      }
+
+      function renderUI(animate) {
+        var ch = getActiveChallenge();
+        var moodEl = document.getElementById("challengeMood");
+        var textEl = document.getElementById("challengeText");
+
+        if (moodEl) moodEl.textContent = ch.mood;
+        if (textEl) {
+          textEl.textContent = ch.text;
+          if (animate) {
+            textEl.classList.remove("pop-in");
+            void textEl.offsetWidth;
+            textEl.classList.add("pop-in");
+          }
+        }
+
+        var hasPhoto = Boolean(state.photoDataUrl || activeObjectUrl);
+        var photoBadge = document.getElementById("photoBadge");
+        var previewBox = document.getElementById("previewBox");
+        var previewImg = document.getElementById("previewImg");
+        var previewCaption = document.getElementById("previewCaption");
+        var verifyBtn = document.getElementById("verifyPhotoBtn");
+        var validationNote = document.getElementById("validationNote");
+        var readyBtn = document.getElementById("readyForIgBtn");
+
+        if (previewBox && previewImg) {
+          if (hasPhoto) {
+            var imgSrc = activeObjectUrl || state.photoDataUrl;
+            if (imgSrc && previewImg.getAttribute("src") !== imgSrc) {
+              previewImg.src = imgSrc;
+            }
+            previewBox.classList.add("visible");
+          } else {
+            previewImg.removeAttribute("src");
+            previewBox.classList.remove("visible");
+          }
+        }
+
+        if (photoBadge && previewCaption && verifyBtn && validationNote && readyBtn) {
+          if (!hasPhoto) {
+            photoBadge.textContent = "📷 Foto requerida";
+            photoBadge.classList.remove("verified");
+            previewCaption.textContent = "Sin foto";
+            verifyBtn.textContent = "Comprobar foto";
+            verifyBtn.classList.remove("done");
+            validationNote.textContent = "Sube o toma una foto y toca “Comprobar foto” para habilitar Listo para Instagram.";
+            validationNote.classList.remove("ok");
+            readyBtn.classList.add("locked");
+          } else if (!state.photoVerified) {
+            photoBadge.textContent = "⏳ Por comprobar";
+            photoBadge.classList.remove("verified");
+            previewCaption.textContent = "Foto lista · Falta comprobar";
+            verifyBtn.textContent = "Comprobar foto";
+            verifyBtn.classList.remove("done");
+            validationNote.textContent = "Toca “Comprobar foto” para validar tu prueba y desbloquear Listo para Instagram.";
+            validationNote.classList.remove("ok");
+            readyBtn.classList.add("locked");
+          } else {
+            photoBadge.textContent = "✓ Foto comprobada";
+            photoBadge.classList.add("verified");
+            previewCaption.textContent = "✓ Prueba comprobada";
+            verifyBtn.textContent = "✓ Comprobada";
+            verifyBtn.classList.add("done");
+            validationNote.textContent = "✓ Prueba con foto comprobada. Ya puedes usar “Listo para Instagram”.";
+            validationNote.classList.add("ok");
+            readyBtn.classList.remove("locked");
+          }
+        }
+
+        var urlInput = document.getElementById("appShareUrlInput");
+        if (urlInput) urlInput.value = getAppUrl();
+
+        var guideBox = document.getElementById("guideText");
+        if (guideBox) guideBox.value = buildStoryText();
+
+        drawStoryCard();
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        renderUI(false);
+
+        document.getElementById("randomBtn").addEventListener("click", handleRandomChallenge);
+        document.getElementById("clearAllBtn").addEventListener("click", handleClearAll);
+
+        document.getElementById("toggleCustomBtn").addEventListener("click", function () {
+          var box = document.getElementById("customBox");
+          if (!box) return;
+          var isOpen = box.style.display !== "none";
+          box.style.display = isOpen ? "none" : "block";
+          if (!isOpen) {
+            var inp = document.getElementById("customChallengeInput");
+            if (inp) inp.focus();
+          }
+        });
+
+        document.getElementById("saveCustomBtn").addEventListener("click", function () {
+          var input = document.getElementById("customChallengeInput");
+          var val = input ? String(input.value || "").trim() : "";
+          if (!val) {
+            showToast("Escribe un reto musical primero.");
+            return;
+          }
+          state.customText = val.slice(0, 115);
+          if (input) input.value = "";
+          var box = document.getElementById("customBox");
+          if (box) box.style.display = "none";
+          saveState();
+          renderUI(true);
+          showToast("Reto propio activado.");
+        });
+
+        document.getElementById("customChallengeInput").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            document.getElementById("saveCustomBtn").click();
+          }
+        });
+
+        document.getElementById("cameraInput").addEventListener("change", function (e) {
+          var file = e.target && e.target.files ? e.target.files[0] : null;
+          handlePhotoFile(file);
+        });
+
+        document.getElementById("galleryInput").addEventListener("change", function (e) {
+          var file = e.target && e.target.files ? e.target.files[0] : null;
+          handlePhotoFile(file);
+        });
+
+        document.getElementById("verifyPhotoBtn").addEventListener("click", handleVerifyPhoto);
+
+        document.getElementById("removePhotoBtn").addEventListener("click", function () {
+          revokeTempObjectUrl();
+          loadedPhotoImg = null;
+          state.photoDataUrl = "";
+          state.photoVerified = false;
+          var cam = document.getElementById("cameraInput");
+          var gal = document.getElementById("galleryInput");
+          if (cam) cam.value = "";
+          if (gal) gal.value = "";
+          saveState();
+          renderUI(false);
+          showToast("Foto quitada.");
+        });
+
+        document.getElementById("readyForIgBtn").addEventListener("click", handleReadyForIg);
+        document.getElementById("openInstagramBtn").addEventListener("click", handleOpenInstagram);
+
+        document.getElementById("copyLinkBtn").addEventListener("click", function () {
+          copyToClipboard(getAppUrl(), "Link copiado para retar a tus amigos.");
+        });
+
+        document.getElementById("copyFriendInviteBtn").addEventListener("click", function () {
+          copyToClipboard(buildFriendInviteText(), "Texto para retar amigos copiado.");
+        });
+
+        document.getElementById("shareFriendInviteBtn").addEventListener("click", handleShareFriendInvite);
+
+        document.getElementById("copyGuideBtn").addEventListener("click", function () {
+          copyToClipboard(buildStoryText(), "Texto de Historia copiado.");
+        });
+
+        document.getElementById("downloadOnlyBtn").addEventListener("click", function () {
+          var hasPhoto = Boolean(state.photoDataUrl || activeObjectUrl);
+          if (!hasPhoto || !state.photoVerified) {
+            showToast("Primero sube y comprueba tu foto en el Paso 2.");
+            return;
+          }
+          downloadPngCard();
+        });
+
+        var modal = document.getElementById("extrasModal");
+        document.getElementById("openExtrasBtn").addEventListener("click", function () {
+          if (modal) modal.classList.add("open");
+        });
+        document.getElementById("closeExtrasBtn").addEventListener("click", function () {
+          if (modal) modal.classList.remove("open");
+        });
+        if (modal) {
+          modal.addEventListener("click", function (e) {
+            if (e.target === modal) modal.classList.remove("open");
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
